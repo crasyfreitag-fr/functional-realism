@@ -1,0 +1,2 @@
+# functional-realism
+Emergence - Context
