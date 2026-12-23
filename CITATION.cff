@@ -8,7 +8,7 @@ authors:
   - family-names: "König"
     given-names: "Marc"
     orcid: "https://orcid.org/0009-0003-3517-4190"
-repository-code: "https://github.com/<DEIN-GITHUB-USERNAME>/<DEIN-REPO-NAME>"
+repository-code: "https://github.com/crasyfreitag-fr/functional-realism"
 # doi: "10.5281/zenodo.XXXXXXX"  # Nach dem ersten Zenodo-Sync hier die Concept-DOI eintragen
 license:
   - CC-BY-NC-4.0
