@@ -3,17 +3,13 @@ Emergence - Context
 
 # Funktionaler Realismus (v1.0)
 
-<!-- Nach dem Zenodo-Release einkommentieren und Concept-DOI eintragen:
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
--->
+DOI: https://doi.org/10.5281/zenodo.25571498
 
 Begleitendes Software- und Referenz-Kernel-Paket (v1.0) zum Open-Access-Preprint:  
 **Funktionaler Realismus: Minimaler Formal-Kernel und Prägeometrisch-Kosmologische Architektur (⁽⁰⁰⁾ ↔ ⁽¹⁰⁾)**  
 Autor: Marc König ([ORCID: 0009-0003-3517-4190](https://orcid.org/0009-0003-3517-4190))
 
-<!-- Nach Veröffentlichung des Preprints auf Zenodo einkommentieren:
-Preprint-DOI (CC BY 4.0): https://doi.org/10.5281/zenodo.YYYYYYY
--->
+Preprint-DOI (CC BY 4.0): https://doi.org/10.5281/zenodo.25571639
 
 ## Enthaltene Dateien
 
