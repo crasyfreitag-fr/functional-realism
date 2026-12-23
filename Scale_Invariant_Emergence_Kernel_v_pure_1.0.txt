@@ -1,0 +1,68 @@
+KERNEL: SCALE_INVARIANT_EMERGENCE (v_pure 1.0)
+
+// Author: Marc König | ORCID: 0009-0003-3517-4190
+// Copyright (c) 2026 Marc König. All rights reserved.
+// License: Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)
+// License URL: https://creativecommons.org/licenses/by-nc/4.0/
+// Commercial & AI/TDM Notice: Any commercial use, proprietary integration, or
+// commercial text/data mining (TDM) and AI training (opt-out pursuant to
+// Art. 4 EU DSM Directive / § 44b UrhG) requires a separate written license
+// from the author (contact via ORCID).
+
+[0] PRIMITIVES [L1]
+CUT:     U := (S, M) ; Loc := ∂(Ω_0 → Ω_1) ; Rel := State(S | M)
+VECTORS: In(x: δX_0, shield) ; Int(y: Δ_int, Ω_int) ; Out(z: d_eH/dt, Γ)
+STACK:   Pop(S_n, τ_P(S_n) ≫ τ_L(S_{n+1})) ⇒ M_{n+1}          // horizontal gluing (FacAlg)
+         M_{n+1} ⊣ S_n                                        // downward constraint
+FLOOR:   δX_0 ≠ 0
+
+[1] INVARIANTS (∀ n ≥ 0) [L1; L2 marked]
+I1_COMP:   Ω_0 → Ω_1 (Ω_1 < Ω_0) ⇒ I = ln(Ω_0 / Ω_1) > 0
+           RG_ERR: CoarseGrain(n → n+1) suppresses δX_0 ⇒ I_causal(n+1) > I_causal(n)
+INFO_BAND: 1 < Ω_int ≪ Ω_0  (0 < H_int < H_0)
+           Ω_int → 1 : closed island (arity 0, no open valence) ; Ω_int → Ω_0 : I → 0 (DROP)
+
+I2_BAND:   E_min,eff ≤ E_env ≪ E_max,eff  (E_env > 0)
+           E_min,eff = E_min,0 / (1 + γ · p_u) ; E_max,eff = E_max,0(r, t) + Δ_int   // L2-ansatz
+DOME:      E_max,eff(ξ) two-sided bounded (UV: E_env → E_max,eff ; IR: ξ ≪ 1) → Ω_0  // L2-ansatz
+           Plateau(ξ ≫ 1): ∇E_max,eff → 0 (3 filters shield UV & IR; budget-only UV–IR coupling)
+           Edge(ξ ~ O(1)): Path_A(u_grad ∝ +(∇E_max,eff)² > 0 ∧ ∇Z_M ≠ 0, τ_M)
+                         ∨ Path_B(p_c[arity 0] + Edge)                               // L2-ansatz (symmetric)
+
+I3_FLOW:   σ = J(X) · X ≥ 0  (Z_M = ∂X/∂J ; Z_sec = X/J)
+           ⟨σ⟩ → 0 (τ_obs ≪ τ_L, Plateau) : quasi-conservative / metastable (Z_reak, rare Γ > 0)
+           σ > 0                          : dH/dt = d_iH/dt + d_eH/dt ≤ 0 ⇒ d_eH/dt ≤ −σ
+           ΔE_irrev ≥ E_env · ΔI
+
+I4_MED:    M := (Z_M, τ_M, τ_P ; MIX: p_c + p_o + p_u = 1)    // arity: p_c(0), p_o(bounded), p_u(forced)
+MIX:       R = α_o·p_o + α_u·p_u  (α_u ≫ α_o > α_c ≈ 0)
+           Z_M = Z_0 / R ; Z_M,eff = (Z_0 / R) + (β · R) / (Cap · p_c)               // L2-ansatz
+           R_opt = √(Z_0 · Cap · p_c / β) ; S_n(σ>0) ⇒ ΔMIX                          // bidirectional feedback
+           dp/dt = −(p − p_eq)/τ_M + F_sys(p, σ, ρ_S) + ξ(δX_0)                      // L2-ansatz
+PERC:      (p_o + p_u ≤ p_krit) ⇒ Z_M → ∞ ; (p_c ≤ p_c,krit) ⇒ Z_M,eff → ∞
+MATCH:     Z_S ≈ Z_M,eff
+           FAIL: (p_o + p_u ≤ p_krit ⇒ Z_M → ∞)
+               ∨ (p_c ≤ p_c,krit ∧ Cap < ∞ ⇒ Z_M,eff → ∞)
+               ∨ (p_u → high ⇒ E_max,eff-break)
+TIME:      (τ_M ≪ τ_S < τ_D < τ_L ≪ τ_P(n−1))
+         ∨ [Cap-bound: τ_M ~ τ_S < τ_D ∧ τ_L ≪ τ_P(n−1)]
+CAUSAL:    Shared Ω_1 correlation on M_n ; causal update propagates in M_{n+1} bounded by (Z_M, τ_M)
+COMPOSE:   Stable(A ⊕ B) ⇔ [ ΔE_max + ΔE_int > ΔE_cost ]      // vertical operad nesting (L2-ansatz)
+                         ∧ [ τ_S(A⊕B) < τ_D ∧ d_eH/dt ≤ −σ ]
+           Open(A ⊕ B)   ⇔ Stable(A ⊕ B) ∧ [ 1 < Ω_int(A⊕B) ≪ Ω_0 ]
+DROP:      ¬(I2 ∧ MATCH ∧ TIME) ∨ (I → 0) ⇒ S_n → S_{n−1}
+
+[2] INSTANTIATE & LENS (Domain Injection & Internal Observation)
+WORLD(n) := KERNEL + Constraints(Cap, τ_S, τ_L, Load_max, Valence, Mix_params, Int_params)
+LENS(k):    Temp_Branch(S_k, τ_L ≪ τ_P(base)) ⇒
+            (1) Refraction: Obs(U) := Rel(U | S_k, Constraints_k)     // no external observer
+            (2) Magnifier:  n↑ ⇒ ΔE_band↓ ∧ Ω_int↑↑                   // high-density regime (¬teleological)
+
+[3] FALSIFY [L1]
+∃ S(σ > 0) stable ∧ (
+    ¬I2
+  ∨ τ_S > τ_D ∨ τ_M > τ_D ∨ τ_P ≤ τ_L ∨ Z_M,eff → ∞
+  ∨ (n→n+1 ∧ Δ(Z_M,eff, τ_M, I2) = 0)
+) ⇒ FALSE
+// Scope: σ > 0 only (conservative quench σ → 0 with τ_S > τ_D ⇒ freeze, ¬FALSE);
+// refutation of an L2-ansatz (e.g., ν ≡ 0 drift) does not automatically refute L1.

@@ -1,0 +1,48 @@
+cff-version: 1.2.0
+type: software
+message: "Wenn Sie diese Referenz-Kernels oder das Python-Toy-Model verwenden, zitieren Sie das Paket bitte wie unten angegeben."
+title: "Funktionaler Realismus: Referenz-Kernels (v_min 1.0 & v_pure 1.0) und Python-Toy-Model (v1.0)"
+version: "1.0"
+date-released: "2026-12-23"
+authors:
+  - family-names: "König"
+    given-names: "Marc"
+    orcid: "https://orcid.org/0009-0003-3517-4190"
+repository-code: "https://github.com/<DEIN-GITHUB-USERNAME>/<DEIN-REPO-NAME>"
+# doi: "10.5281/zenodo.XXXXXXX"  # Nach dem ersten Zenodo-Sync hier die Concept-DOI eintragen
+license:
+  - CC-BY-NC-4.0
+  - PolyForm-Noncommercial-1.0.0
+abstract: >-
+  Begleitendes Software- und Referenz-Kernel-Paket (v1.0) zum Preprint
+  "Funktionaler Realismus: Minimaler Formal-Kernel und Prägeometrisch-Kosmologische
+  Architektur (⁽⁰⁰⁾ ↔ ⁽¹⁰⁾)". Enthält die beiden UTF-8-Referenz-Kernels
+  (Funktionaler_Realismus_Kernel_v_min_1.0.txt und
+  Scale_Invariant_Emergence_Kernel_v_pure_1.0.txt; Lizenz: CC BY-NC 4.0) sowie
+  das ausführbare Python-Toy-Model (Funktionaler_Realismus_ToyModel_v1.0.py;
+  Lizenz: PolyForm Noncommercial License 1.0.0). Kommerzielle Nutzung sowie
+  kommerzielles TDM-/KI-Training nur nach gesonderter schriftlicher Lizenzierung
+  (Nutzungsvorbehalt gemäß § 44b UrhG / Art. 4 EU-DSM-RL).
+keywords:
+  - Functional Realism
+  - Funktionaler Realismus
+  - Emergence
+  - Formal Kernel
+  - Pregeometry
+  - Non-Equilibrium Thermodynamics
+  - Complex Systems
+  - Applied Category Theory
+  - Cosmology
+  - Simulation
+# Nach Veröffentlichung des Preprints auf Zenodo optional einkommentieren:
+# references:
+#   - type: generic
+#     title: "Funktionaler Realismus: Minimaler Formal-Kernel und Prägeometrisch-Kosmologische Architektur (⁽⁰⁰⁾ ↔ ⁽¹⁰⁾)"
+#     authors:
+#       - family-names: "König"
+#         given-names: "Marc"
+#         orcid: "https://orcid.org/0009-0003-3517-4190"
+#     version: "1.0"
+#     year: 2026
+#     doi: "10.5281/zenodo.YYYYYYY"
+#     license: CC-BY-4.0

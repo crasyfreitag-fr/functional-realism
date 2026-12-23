@@ -1,0 +1,29 @@
+{
+  "title": "Funktionaler Realismus: Referenz-Kernels (v_min 1.0 & v_pure 1.0) und Python-Toy-Model (v1.0)",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "cc-by-nc-4.0",
+  "language": "deu",
+  "creators": [
+    {
+      "name": "König, Marc",
+      "orcid": "0009-0003-3517-4190"
+repository-code: "https://github.com/crasyfreitag-fr/functional-realism"
+    }
+  ],
+  "description": "<p>Begleitendes Software- und Referenz-Kernel-Paket (v1.0) zum Open-Access-Preprint <em>Funktionaler Realismus: Minimaler Formal-Kernel und Prägeometrisch-Kosmologische Architektur (⁽⁰⁰⁾ ↔ ⁽¹⁰⁾)</em>.</p><p><strong>Enthaltene Dateien:</strong></p><ul><li><code>Funktionaler_Realismus_Kernel_v_min_1.0.txt</code> — Priorisierte Vollfassung des formalen Minimal-Kernels (UTF-8, reine Unicode-Notation).</li><li><code>Scale_Invariant_Emergence_Kernel_v_pure_1.0.txt</code> — Substratneutrale Reinfassung des Minimal-Kernels für formale Logikprüfungen (Lean 4) und Kategorientheorie (ACT).</li><li><code>Funktionaler_Realismus_ToyModel_v1.0.py</code> — Ausführbare numerische Referenz-Simulation (Python/NumPy/SciPy) der gekoppelten 3-Typen-Simplex-Dynamik (dp/dt), effektiven Impedanz (Z_med,eff), Perkolationsschwellen (PERC), Kompositionalität (COMPOSE), Stabilitätskuppel (DOME) und COLLAPSE-/DROP-Übergänge über alle 4+1 Regime.</li></ul><p><strong>Split-Lizenzierung &amp; kommerzieller TDM-/KI-Vorbehalt:</strong></p><ul><li><strong>Referenz-Kernels (.txt):</strong> Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0).</li><li><strong>Python-Toy-Model (.py):</strong> PolyForm Noncommercial License 1.0.0.</li><li><strong>Zugehöriges Preprint-PDF (separater Zenodo-Record):</strong> Creative Commons Attribution 4.0 International (CC BY 4.0).</li></ul><p>Nicht-kommerzielle Forschung, Lehre, formale Verifikation und Weiterentwicklung sind unter Namensnennung frei zulässig. Jede kommerzielle Nutzung, proprietäre Integration sowie kommerzielles Text- und Data-Mining (TDM) bzw. KI-Training (Nutzungsvorbehalt gemäß § 44b UrhG / Art. 4 EU-DSM-RL) bedürfen einer gesonderten schriftlichen Lizenz des Autors (Kontakt über ORCID: 0009-0003-3517-4190).</p>",
+  "keywords": [
+    "Functional Realism",
+    "Funktionaler Realismus",
+    "Emergence",
+    "Formal Kernel",
+    "Pregeometry",
+    "Twistor Theory",
+    "Non-Equilibrium Thermodynamics",
+    "Complex Systems",
+    "Applied Category Theory",
+    "Cosmology",
+    "Python Simulation"
+  ],
+  "notes": "Split-Lizenz im Repository: Referenz-Kernels (.txt) unter CC BY-NC 4.0; Python-Toy-Model (.py) unter PolyForm Noncommercial License 1.0.0. Kommerzielle Nutzung sowie kommerzielles TDM-/KI-Training sind ohne gesonderte schriftliche Lizenzierung ausgeschlossen (Nutzungsvorbehalt gemäß § 44b UrhG / Art. 4 EU-DSM-RL)."
+}

@@ -1,0 +1,115 @@
+KERNEL: FUNKTIONALER_REALISMUS (v_min 1.0)
+
+// Author: Marc König | ORCID: 0009-0003-3517-4190
+// Copyright (c) 2026 Marc König. All rights reserved.
+// License: Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)
+// License URL: https://creativecommons.org/licenses/by-nc/4.0/
+// Commercial & AI/TDM Notice: Any commercial use, proprietary integration, or
+// commercial text/data mining (TDM) and AI training (opt-out pursuant to
+// Art. 4 EU DSM Directive / § 44b UrhG) requires a separate written license
+// from the author (contact via ORCID).
+
+[0] PRIMITIVES [L1]
+CUT:       U := (S, M)
+Loc_0(S) := ∂(Ω_frei → Ω_geb)                                 // pre-metric boundary
+Rel_0(S) := State(S | M)                                      // pre-metric relation (no external God's-eye view)
+VECTORS:   In(x: δX_0, shield) ; Int(y: Δ_int, Ω_int) ; Out(z: d_eS/dt, Γ)
+HOLON:     Pop(S^(n), τ_pers ≫ τ_life^(n+1)) ⇒ M^(n+1)        // horizontal gluing (FacAlg)
+           M^(n+1) ⊣ S^(n)                                    // downward constraint (slaving)
+NOISE:     δX_0 ≠ 0                                           // scale-propagating UV floor
+
+[1] UNIVERSAL_AXIOMS (∀ n ∈ {00, 10, 20, 30..32, 40}) [L1; L2 marked]
+A1_COMP:   Ω_frei → Ω_geb  (Δf = f_frei − f_geb > 0)
+           I_em = ln(Ω_frei / Ω_geb) > 0 [Nat] ; ΔS = k_B · I_em
+           RG_ERR: CoarseGrain(S^(n) → S^(n+1)) suppresses δX_0 ⇒ I_causal(n+1) > I_causal(n)
+INFO_CORR: 1 < Ω_int ≪ Ω_frei  ⇔  0 < H_int < H_frei  (H_int = ln Ω_int)
+           Ω_int → 1      : closed island (arity 0; stable, no buffer / no open valence)
+           Ω_int → Ω_frei : boundary dissolution (I_em → 0 ⇒ COLLAPSE)
+
+A2_CORR:   E_akt,eff ≤ E_flukt ≪ E_bind,eff
+           E_akt,eff  := E_akt,0 / (1 + γ · p_u)              // catalytic shift (L2-ansatz)
+           E_bind,eff := E_bind,0(r, t) + Δ_int               // internal gap + spatiotemporal dome
+           E_flukt    := { k_B · T_eff (T_eff > 0) ; ½ ℏ ω_vib = E_ZPE (T_eff → 0) }
+DOME:      E_bind,eff(ξ) two-sided bounded (UV: E_flukt → E_bind,eff ; IR: ξ ≪ 1) → Ω_frei    // L2-ansatz
+           Plateau(ξ ≫ 1): ∇E_bind,eff → 0 (3 filters shield UV & IR; indirect drift only)
+           Edge(ξ ~ O(1)): Path_A(u_grad ∝ +(∇E_bind,eff)² > 0 ∧ ∇Z_med(r) ≠ 0, τ_rel,med)
+                         ∨ Path_B(p_c[arity 0] + ∇Z_med(r), u_grad > 0)                       // L2-ansatz (symmetric)
+
+A3_DISS:   σ = J(X) · X ≥ 0                                   // σ: entropy prod. [W/K] ≠ σ_stat
+           ⟨σ⟩ → 0 (τ_obs ≪ τ_life, Plateau) : quasi-conservative / metastable (Z_reak, rare Γ > 0)
+           σ > 0                             : dissipative (Z_diss = ∂X/∂J ; Z_sec = X/J)
+           dS/dt = d_iS/dt + d_eS/dt ; stable ⇒ d_eS/dt ≤ −σ  // IR boundary acts as cold entropy sink
+           ΔE_min = k_B · T_eff · ln(2) [per Bit] (= k_B · T_eff [per Nat])
+
+A4_MED:    M := (Z_med, τ_rel,med, τ_pers,med ; MIX)          // viscoelastic: τ_rel,med = η / G_s (G_s ≠ G; L2)
+MIX:       p_c + p_o + p_u = 1                                // closed(arity 0) / open(bounded) / unsat(forced)
+           R = α_o·p_o + α_u·p_u  (α_u ≫ α_o > α_c ≈ 0)
+           Z_med     = Z_0 / R
+           Z_med,eff = (Z_0 / R) + (β · R) / (Cap · p_c)      // L2-ansatz
+           R_opt     = √(Z_0 · Cap · p_c / β) ; S^(n)(σ>0) ⇒ ΔMIX   // Boden & Baum (∀ n ≥ 00)
+           dp/dt     = −(p − p_eq)/τ_rel,med + F_sys(p, σ, ρ_S) + ξ(δX_0)   // L2-ansatz
+PERC:      (p_o + p_u ≤ p_krit) ⇒ Z_med → ∞ ; (p_c ≤ p_c,krit) ⇒ Z_med,eff → ∞
+MATCH:     Z_sys ≈ Z_med,eff
+           FAIL: (p_o + p_u ≤ p_krit ⇒ Z_med → ∞)
+               ∨ (p_c ≤ p_c,krit ∧ Cap < ∞ ⇒ Z_med,eff → ∞)
+               ∨ (p_u → high ⇒ E_bind,eff-break)
+TIME:      n = 00      : τ_rel,sys^(00) < τ_dist^(00) < τ_life^(00) ≪ τ_pers,med^(00)
+           n ∈ {10..32}: τ_rel,med^(n) ≪ τ_rel,sys^(n) < τ_dist^(n) < τ_life^(n) ≪ τ_pers,med^(prev)
+           n = 40      : τ_rel,med^(40) ~ τ_rel,sys^(40) < τ_dist^(40) ∧ τ_life^(40) ≪ τ_pers,med^(31..32)
+CAUSAL:    Non-local corr in shared Ω_geb^(00) ; causal signal ∈ M^(n≥10) bounded by (c, Z_med, τ_rel,med)
+COMPOSE:   Stable(A ⊕ B) ⇔ [ ΔE_bind + ΔE_int > ΔE_cost ]     // vertical operad nesting (L2-ansatz)
+                         ∧ [ τ_rel,sys(A⊕B) < τ_dist ∧ d_eS/dt ≤ −σ ]
+           Open(A ⊕ B)   ⇔ Stable(A ⊕ B) ∧ [ 1 < Ω_int(A⊕B) ≪ Ω_frei ]
+COLLAPSE:  ¬(A2 ∧ MATCH ∧ TIME) ∨ (I_em → 0) ⇒ S^(n) → S^(prev)
+
+[2] BOUNDARY_CONDITIONS (n = 40, Human Holon; elaborated in companion monograph)
+BC1_WM:    Cap_WM ∈ [4±1, 7±2]
+BC2_SOC:   N_layer ∈ {5, 15, 50, 150} ; C(n) = n(2^(n−1) + n − 1)
+BC3_LAT:   τ_rel,sys^(40) ∝ log₂(k + 1)
+BC4_ALLO:  L_allo > L_max ⇒ Ctrl(PFC) → Ctrl(Subcortical)
+BC5_FIN:   τ_life < ∞ ∧ somatic_repro_asymmetry
+BC6_VAL:   Valence(S^(40)) = open ∧ Cap_int-bound ⇒ Externalization(Info, Energy, Coord)
+
+[3] DEDUCTION_MAP (Core ⊩_L2 Physics/Cosmology [L2-program] | Core ⊢ Structural/Systemic [L1/L2])
+// (a) Physikalisch-kosmologisches Ableitungsprogramm [Epistemische Schicht 2 – offen für Belastungsproben 1–4]
+(A1..A4, δX_0)        ⊩_L2 (00→10): Parity-sym Vortices (𝕋/𝕋*) → QFT → Einselection → (g_μν, c, Z_0, Z_grav)
+(Loc_0, Rel_0, A4)    ⊩_L2 Locality_Bridge: RQM/CQM^(00) → AQFT^(10) (No-Signaling via c, Z_med)
+(A2, Z_grav, t_P)     ⊩_L2 Mass_Hierarchy: m_P = √(ℏc/G) = Z_grav·t_P (E_bind-cap) ⇒ m_part ≪ m_P
+(τ_rel > τ_dist,δX_0) ⊩_L2 Quench(σ → 0) ⇒ η_B ≠ 0 (∧ local/remnant chirality)
+(DOME, A4, ∇Φ_grav)   ⊩_L2 Galactic_Dyn [ξ = |∇Φ_grav|/a_IR, a_IR = c²/L_IR]:
+                           Plateau(ξ≫1: Z_reak) ;
+                           Halo(ξ~1): Path_A(∇Z_med(r), u_grad > 0, τ_rel,med)
+                                    ∨ Path_B(p_c[arity 0] + ∇Z_med(r), u_grad > 0) ;
+                           Void(ξ≪1: Λ(t), p_Λ = −ρ_Λ)
+(UV_BH, IR_Void)      ⊩_L2 PhaseBoundary(00↔10, 8 Channels, 3 Filters) & UV–IR_Mixing:
+                           BH-melt(E_flukt→E_bind, τ_rel,BH) → Δn_moden → ↓E_bind,eff(t) → ↑Λ(t) (Cosm. Boden & Baum)
+(E→E_bind ∨ X→0)      ⊩_L2 I_em → 0 ⇒ Ω_frei(n_moden ≥ n_krit) ⇒ Γ_nuk = Γ_0 exp(−E_akt/E_ZPE) ∧ Recalescence(Γ_front·ΔE_bind)
+
+// (b) Skalenübergreifende Struktur- und System-Deduktionen [L1/L2-structural; higher levels]
+(A1, A2, COMPOSE)     ⊢ Stability_Islands (e.g. B/A peak at ⁵⁶Fe; closed vs. open valence; Morphospace Pareto-zones)
+(A3, A4)              ⊢ Evolution := min(Z_med,eff, ΔE_min, L_allo)
+(A1, A4)              ⊢ Degeneracy := ∃ S_i ≠ S_j : Func(S_i) = Func(S_j)
+(A1, A4)              ⊢ Power(A→B) := ΔZ_med(A) < 0 ∧ ΔZ_med(B) > 0
+(A2, A4, BC4)         ⊢ Scalar_Dominance
+(A2, BC4)             ⊢ Freedom := (Cost(¬A) < E_exist) ⇒ (Veto_ext ∧ Veto_int)
+(A3, HOLON)           ⊢ Ethics := Sym(ΔS_ext)                 // ¬asymmetric_cost_shift
+(A4, BC1..BC4)        ⊢ State_Fn := { preserve(τ_pers,med^(10..32)), min(Z_med,eff^(40)) }
+(A4, BC1..BC6)        ⊢ 4-Tier: T1(Substrat: τ_pers) ≺ T2(Bedarf: E_exist) ≺ T3(Nahfeld: N≤150) ≺ T4(Markt: Var)
+                        Constraint: Ownership(T4) ∩ (T1 ∪ T2) = ∅
+(Rel_0, A2, BC1..BC5) ⊢ Bifurcation_Lensing [Temp_Branch(20..40) ⊂ Main(00→10→Ω_frei), τ_life ≪ τ_pers,med^(10)]:
+                        (1) Epistemic_Refraction: Obs(U) = State(U | S^(40), BC1..BC5)   // observer refractive index
+                        (2) Systemic_Magnifier:   n↑ ⇒ ΔE_corr↓ ∧ Ω_int↑↑               // compressed axiom lab (¬teleological)
+
+[4] EPISTEMIC_PROTOCOL & FALSIFICATION
+HIERARCHY: L0(RawData) > L1(Axioms) > L2(Derivations) ⊥ L3(StdModel_Quarantine)
+AXES:      L0..L3 (epistemic) ⊥ (00)..(40) (ontological) ⊥ CausalLayers_0..6 (higher levels)
+RULES:     Tag(L0..L3) ; Reduce(L3 → L0) ; Constancy(c, G, Λ, Z_med, E_bind) = open_L2
+FALSIFY [L1]: ∃ S(σ > 0) stable ∧ (
+                ¬A2
+              ∨ τ_rel,sys > τ_dist ∨ τ_rel,med > τ_dist
+              ∨ τ_pers,med ≤ τ_life
+              ∨ Z_med,eff → ∞
+              ∨ (Transition(n→n+1) ∧ Δ(Z_med,eff, τ_rel,med, A2) = 0)
+            ) ⇒ FALSE
+QUENCH_SCOPE: (τ_rel,sys > τ_dist ∧ σ → 0) ⇒ Metastable_Freeze (¬FALSIFY)
+FALSIFY_L2(ν ≡ 0): Emp(ν ≡ 0) ⇒ ¬Running_Vacuum_Drift[L2] ; ¬(⇒ ¬L1 ∨ ¬Late_Reset[Ch7/8])
