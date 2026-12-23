@@ -9,7 +9,7 @@ authors:
     given-names: "Marc"
     orcid: "https://orcid.org/0009-0003-3517-4190"
 repository-code: "https://github.com/crasyfreitag-fr/functional-realism"
-# doi: "10.5281/zenodo.XXXXXXX"  # Nach dem ersten Zenodo-Sync hier die Concept-DOI eintragen
+doi: "doi: "10.5281/zenodo.25571498"
 license:
   - CC-BY-NC-4.0
   - PolyForm-Noncommercial-1.0.0
@@ -34,15 +34,14 @@ keywords:
   - Applied Category Theory
   - Cosmology
   - Simulation
-# Nach Veröffentlichung des Preprints auf Zenodo optional einkommentieren:
-# references:
-#   - type: generic
-#     title: "Funktionaler Realismus: Minimaler Formal-Kernel und Prägeometrisch-Kosmologische Architektur (⁽⁰⁰⁾ ↔ ⁽¹⁰⁾)"
-#     authors:
-#       - family-names: "König"
-#         given-names: "Marc"
-#         orcid: "https://orcid.org/0009-0003-3517-4190"
-#     version: "1.0"
-#     year: 2026
-#     doi: "10.5281/zenodo.YYYYYYY"
-#     license: CC-BY-4.0
+references:
+  - type: generic
+    title: "Funktionaler Realismus: Minimaler Formal-Kernel und Prägeometrisch-Kosmologische Architektur (⁽⁰⁰⁾ ↔ ⁽¹⁰⁾)"
+    authors:
+      - family-names: "König"
+        given-names: "Marc"
+        orcid: "https://orcid.org/0009-0003-3517-4190"
+    version: "1.0"
+    year: 2026
+    doi: "10.5281/zenodo.25571639"
+    license: CC-BY-4.0
